@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Solar - CosmosWeb</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">🚀 CosmosWeb</a>
+            <ul class="menu">
+                <li><a href="index.html">Inicio / Menú</a></li>
+                <li><a href="pagina1.html" class="activo">Sistema Solar</a></li>
+                <li><a href="pagina2.html">Misiones</a></li>
+                <li><a href="pagina3.html">Tecnología</a></li>
+                <li><a href="pagina4.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Nuestro Sistema Solar</h1>
+        <p>El Sistema Solar está formado por el Sol y ocho planetas principales que orbitan a su alrededor: Mercurio, Venus, Tierra, Marte, Júpiter, Saturno, Urano y Neptuno.</p>
+        
+        <div class="tarjeta" style="text-align: left; margin-top: 1.5rem;">
+            <h3>Calculadora de Gravedad (JavaScript)</h3>
+            <p>Ingresa tu peso en la Tierra (kg) para saber cuánto pesarías en Marte:</p>
+            <input type="number" id="peso" placeholder="Ejemplo: 70">
+            <button class="btn" onclick="calcularPesoMarte()">Calcular Peso</button>
+            <p id="resultado-peso" style="margin-top: 1rem; font-weight: bold; color: #38bdf8;"></p>
+        </div>
+
+        <a href="index.html" class="btn">⬅ Volver al Menú</a>
+        <a href="pagina2.html" class="btn">Siguiente: Misiones ➡</a>
+    </main>
+
+    <footer>Micrositio Interactivo - Proyecto Web</footer>
+    <script src="script.js"></script>
+</body>
+</html>

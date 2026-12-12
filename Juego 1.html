@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego 1: Atrapa el Cuadro</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+        }
+        #tablero {
+            width: 500px;
+            height: 400px;
+            border: 3px solid #333;
+            background-color: #ffffff;
+            margin: 20px auto;
+            position: relative;
+            overflow: hidden;
+        }
+        #objetivo {
+            width: 50px;
+            height: 50px;
+            background-color: #e74c3c;
+            position: absolute;
+            top: 175px;
+            left: 225px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+        }
+        #marcador {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Atrapa el Objetivo</h1>
+    <p>Haz clic en el cuadro rojo tantas veces como puedas.</p>
+    <div id="marcador">Puntos: <span id="puntos">0</span></div>
+
+    <div id="tablero">
+        <div id="objetivo"></div>
+    </div>
+
+    <script>
+        const objetivo = document.getElementById('objetivo');
+        const tablero = document.getElementById('tablero');
+        const spanPuntos = document.getElementById('puntos');
+        let puntos = 0;
+
+        const colores = ['#e74c3c', '#3498db', '#2ecc71', '#f1c40f', '#9b59b6'];
+
+        // Evento de ratón al hacer clic en el elemento HTML
+        objetivo.addEventListener('click', () => {
+            // 1. Aumentar puntuación y actualizar texto en el DOM
+            puntos++;
+            spanPuntos.textContent = puntos;
+
+            // 2. Calcular nueva posición aleatoria dentro del tablero
+            const maxX = tablero.clientWidth - objetivo.clientWidth;
+            const maxY = tablero.clientHeight - objetivo.clientHeight;
+            
+            const nuevaX = Math.floor(Math.random() * maxX);
+            const nuevaY = Math.floor(Math.random() * maxY);
+
+            // 3. Modificar atributos de estilo CSS desde JavaScript
+            objetivo.style.left = nuevaX + 'px';
+            objetivo.style.top = nuevaY + 'px';
+
+            // 4. Cambiar el color aleatoriamente
+            const colorAleatorio = colores[Math.floor(Math.random() * colores.length)];
+            objetivo.style.backgroundColor = colorAleatorio;
+        });
+    </script>
+
+</body>
+</html>

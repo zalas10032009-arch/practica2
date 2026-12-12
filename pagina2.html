@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misiones Espaciales - CosmosWeb</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">🚀 CosmosWeb</a>
+            <ul class="menu">
+                <li><a href="index.html">Inicio / Menú</a></li>
+                <li><a href="pagina1.html">Sistema Solar</a></li>
+                <li><a href="pagina2.html" class="activo">Misiones</a></li>
+                <li><a href="pagina3.html">Tecnología</a></li>
+                <li><a href="pagina4.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Grandes Misiones Históricas</h1>
+        <p>Desde el lanzamiento del Sputnik 1 en 1957 hasta los rovers actuales en Marte, la humanidad no ha dejado de explorar.</p>
+        <ul style="margin-left: 1.5rem; margin-bottom: 1.5rem; color: #cbd5e1;">
+            <li><strong>Apolo 11:</strong> Primer aterrizaje tripulado en la Luna.</li>
+            <li><strong>Voyager 1:</strong> El objeto humano más lejano de la Tierra.</li>
+            <li><strong>Perseverance:</strong> Explorando el cráter Jezero en Marte.</li>
+        </ul>
+
+        <div class="tarjeta" style="text-align: left;">
+            <h3>Mini Trivia (JavaScript)</h3>
+            <p>¿En qué año llegó el ser humano a la Luna por primera vez?</p>
+            <button class="btn" onclick="verificarTrivia('1965')">1965</button>
+            <button class="btn" onclick="verificarTrivia('1969')">1969</button>
+            <button class="btn" onclick="verificarTrivia('1972')">1972</button>
+            <p id="respuesta-trivia" style="margin-top: 1rem; font-weight: bold;"></p>
+        </div>
+
+        <a href="pagina1.html" class="btn">⬅ Anterior</a>
+        <a href="pagina3.html" class="btn">Siguiente: Tecnología ➡</a>
+    </main>
+
+    <footer>Micrositio Interactivo - Proyecto Web</footer>
+    <script src="script.js"></script>
+</body>
+</html>

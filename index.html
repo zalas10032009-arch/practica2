@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosmosWeb - Menú Principal</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">🚀 CosmosWeb</a>
+            <ul class="menu">
+                <li><a href="index.html" class="activo">Inicio / Menú</a></li>
+                <li><a href="pagina1.html">Sistema Solar</a></li>
+                <li><a href="pagina2.html">Misiones</a></li>
+                <li><a href="pagina3.html">Tecnología</a></li>
+                <li><a href="pagina4.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Bienvenido al Micrositio de Exploración Espacial</h1>
+        <p>Selecciona cualquiera de las secciones en el menú superior o en las tarjetas inferiores para navegar por el universo.</p>
+        
+        <button class="btn" onclick="mostrarDatoCurioso()">Generar Dato Curioso (JS)</button>
+        <div id="dato-curioso"></div>
+
+        <div class="grid-opciones">
+            <div class="tarjeta">
+                <h3>1. Sistema Solar</h3>
+                <p>Conoce nuestros planetas vecinos y calcula tu peso en Marte.</p>
+                <a href="pagina1.html" class="btn">Explorar</a>
+            </div>
+            <div class="tarjeta">
+                <h3>2. Misiones</h3>
+                <p>Historia de los viajes espaciales y pon a prueba tus conocimientos.</p>
+                <a href="pagina2.html" class="btn">Explorar</a>
+            </div>
+            <div class="tarjeta">
+                <h3>3. Tecnología</h3>
+                <p>Cohetes reutilizables, telescopios y trajes espaciales.</p>
+                <a href="pagina3.html" class="btn">Explorar</a>
+            </div>
+            <div class="tarjeta">
+                <h3>4. Contacto</h3>
+                <p>Envía tus dudas o únete a nuestra comunidad astronómica.</p>
+                <a href="pagina4.html" class="btn">Explorar</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>Micrositio Interactivo - Proyecto Web</footer>
+    <script src="script.js"></script>
+</body>
+</html>

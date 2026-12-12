@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego 2: Recolector con Teclado</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #2c3e50;
+            color: white;
+            margin: 0;
+            padding: 20px;
+        }
+        #escenario {
+            width: 500px;
+            height: 400px;
+            border: 3px solid #ecf0f1;
+            background-color: #34495e;
+            margin: 20px auto;
+            position: relative;
+        }
+        #jugador {
+            width: 40px;
+            height: 40px;
+            background-color: #3498db;
+            position: absolute;
+            top: 0px;
+            left: 0px;
+            border-radius: 4px;
+        }
+        #moneda {
+            width: 30px;
+            height: 30px;
+            background-color: #f1c40f;
+            border-radius: 50%;
+            position: absolute;
+            top: 200px;
+            left: 200px;
+        }
+        #info {
+            font-size: 22px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Recolector de Monedas</h1>
+    <p>Usa las <strong>flechas del teclado</strong> para mover el cuadro azul y atrapar el círculo amarillo.</p>
+    <div id="info">Monedas recogidas: <span id="contador">0</span></div>
+
+    <div id="escenario">
+        <div id="jugador"></div>
+        <div id="moneda"></div>
+    </div>
+
+    <script>
+        const jugador = document.getElementById('jugador');
+        const moneda = document.getElementById('moneda');
+        const escenario = document.getElementById('escenario');
+        const spanContador = document.getElementById('contador');
+
+        let posX = 0;
+        let posY = 0;
+        const velocidad = 20;
+        let monedas = 0;
+
+        // Evento de teclado en todo el documento
+        document.addEventListener('keydown', (evento) => {
+            const limiteX = escenario.clientWidth - jugador.clientWidth;
+            const limiteY = escenario.clientHeight - jugador.clientHeight;
+
+            if (evento.key === 'ArrowRight' && posX < limiteX) {
+                posX += velocidad;
+            } else if (evento.key === 'ArrowLeft' && posX > 0) {
+                posX -= velocidad;
+            } else if (evento.key === 'ArrowDown' && posY < limiteY) {
+                posY += velocidad;
+            } else if (evento.key === 'ArrowUp' && posY > 0) {
+                posY -= velocidad;
+            }
+
+            // Actualizar posición CSS del jugador
+            jugador.style.left = posX + 'px';
+            jugador.style.top = posY + 'px';
+
+            verificarColision();
+        });
+
+        function verificarColision() {
+            const rectJugador = jugador.getBoundingClientRect();
+            const rectMoneda = moneda.getBoundingClientRect();
+
+            // Comprobar si los dos elementos HTML se superponen
+            const hayColision = !(
+                rectJugador.top > rectMoneda.bottom ||
+                rectJugador.bottom < rectMoneda.top ||
+                rectJugador.right < rectMoneda.left ||
+                rectJugador.left > rectMoneda.right
+            );
+
+            if (hayColision) {
+                monedas++;
+                spanContador.textContent = monedas;
+                moverMoneda();
+            }
+        }
+
+        function moverMoneda() {
+            const maxX = escenario.clientWidth - moneda.clientWidth;
+            const maxY = escenario.clientHeight - moneda.clientHeight;
+
+            // Posicionar la moneda en múltiplos de 20 para alinear con el movimiento
+            const nuevaX = Math.floor(Math.random() * (maxX / 20)) * 20;
+            const nuevaY = Math.floor(Math.random() * (maxY / 20)) * 20;
+
+            moneda.style.left = nuevaX + 'px';
+            moneda.style.top = nuevaY + 'px';
+        }
+    </script>
+
+</body>
+</html>
